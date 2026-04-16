@@ -1,0 +1,435 @@
+USE [master]
+GO
+/****** Object:  Database [bancovivienda]    Script Date: 13/04/2026 23:30:21 ******/
+CREATE DATABASE [bancovivienda]
+ CONTAINMENT = NONE
+ ON  PRIMARY 
+( NAME = N'bancovivienda', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL15.SEVERDEVE\MSSQL\DATA\bancovivienda.mdf' , SIZE = 8192KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
+ LOG ON 
+( NAME = N'bancovivienda_log', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL15.SEVERDEVE\MSSQL\DATA\bancovivienda_log.ldf' , SIZE = 8192KB , MAXSIZE = 2048GB , FILEGROWTH = 65536KB )
+ WITH CATALOG_COLLATION = DATABASE_DEFAULT
+GO
+ALTER DATABASE [bancovivienda] SET COMPATIBILITY_LEVEL = 150
+GO
+IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
+begin
+EXEC [bancovivienda].[dbo].[sp_fulltext_database] @action = 'enable'
+end
+GO
+ALTER DATABASE [bancovivienda] SET ANSI_NULL_DEFAULT OFF 
+GO
+ALTER DATABASE [bancovivienda] SET ANSI_NULLS OFF 
+GO
+ALTER DATABASE [bancovivienda] SET ANSI_PADDING OFF 
+GO
+ALTER DATABASE [bancovivienda] SET ANSI_WARNINGS OFF 
+GO
+ALTER DATABASE [bancovivienda] SET ARITHABORT OFF 
+GO
+ALTER DATABASE [bancovivienda] SET AUTO_CLOSE OFF 
+GO
+ALTER DATABASE [bancovivienda] SET AUTO_SHRINK OFF 
+GO
+ALTER DATABASE [bancovivienda] SET AUTO_UPDATE_STATISTICS ON 
+GO
+ALTER DATABASE [bancovivienda] SET CURSOR_CLOSE_ON_COMMIT OFF 
+GO
+ALTER DATABASE [bancovivienda] SET CURSOR_DEFAULT  GLOBAL 
+GO
+ALTER DATABASE [bancovivienda] SET CONCAT_NULL_YIELDS_NULL OFF 
+GO
+ALTER DATABASE [bancovivienda] SET NUMERIC_ROUNDABORT OFF 
+GO
+ALTER DATABASE [bancovivienda] SET QUOTED_IDENTIFIER OFF 
+GO
+ALTER DATABASE [bancovivienda] SET RECURSIVE_TRIGGERS OFF 
+GO
+ALTER DATABASE [bancovivienda] SET  ENABLE_BROKER 
+GO
+ALTER DATABASE [bancovivienda] SET AUTO_UPDATE_STATISTICS_ASYNC OFF 
+GO
+ALTER DATABASE [bancovivienda] SET DATE_CORRELATION_OPTIMIZATION OFF 
+GO
+ALTER DATABASE [bancovivienda] SET TRUSTWORTHY OFF 
+GO
+ALTER DATABASE [bancovivienda] SET ALLOW_SNAPSHOT_ISOLATION OFF 
+GO
+ALTER DATABASE [bancovivienda] SET PARAMETERIZATION SIMPLE 
+GO
+ALTER DATABASE [bancovivienda] SET READ_COMMITTED_SNAPSHOT OFF 
+GO
+ALTER DATABASE [bancovivienda] SET HONOR_BROKER_PRIORITY OFF 
+GO
+ALTER DATABASE [bancovivienda] SET RECOVERY FULL 
+GO
+ALTER DATABASE [bancovivienda] SET  MULTI_USER 
+GO
+ALTER DATABASE [bancovivienda] SET PAGE_VERIFY CHECKSUM  
+GO
+ALTER DATABASE [bancovivienda] SET DB_CHAINING OFF 
+GO
+ALTER DATABASE [bancovivienda] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF ) 
+GO
+ALTER DATABASE [bancovivienda] SET TARGET_RECOVERY_TIME = 60 SECONDS 
+GO
+ALTER DATABASE [bancovivienda] SET DELAYED_DURABILITY = DISABLED 
+GO
+ALTER DATABASE [bancovivienda] SET ACCELERATED_DATABASE_RECOVERY = OFF  
+GO
+EXEC sys.sp_db_vardecimal_storage_format N'bancovivienda', N'ON'
+GO
+ALTER DATABASE [bancovivienda] SET QUERY_STORE = OFF
+GO
+USE [bancovivienda]
+GO
+/****** Object:  Table [dbo].[clientes]    Script Date: 13/04/2026 23:30:22 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[clientes](
+	[id_cliente] [int] IDENTITY(1,1) NOT NULL,
+	[dpi] [varchar](20) NOT NULL,
+	[nombres] [varchar](100) NOT NULL,
+	[apellidos] [varchar](100) NOT NULL,
+	[fecha_nacimiento] [date] NULL,
+	[direccion] [varchar](200) NULL,
+	[telefono] [varchar](20) NULL,
+	[correo] [varchar](100) NULL,
+	[fecha_registro] [datetime] NULL,
+	[estado] [varchar](20) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id_cliente] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[dpi] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[colaboradores]    Script Date: 13/04/2026 23:30:22 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[colaboradores](
+	[id_colaborador] [int] IDENTITY(1,1) NOT NULL,
+	[nombres] [varchar](100) NOT NULL,
+	[apellidos] [varchar](100) NOT NULL,
+	[puesto] [varchar](50) NULL,
+	[correo] [varchar](100) NULL,
+	[telefono] [varchar](20) NULL,
+	[estado] [varchar](20) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id_colaborador] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[creditos]    Script Date: 13/04/2026 23:30:22 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[creditos](
+	[id_credito] [int] IDENTITY(1,1) NOT NULL,
+	[numero_credito] [varchar](30) NOT NULL,
+	[id_cliente] [int] NOT NULL,
+	[id_tipo_credito] [int] NOT NULL,
+	[monto_aprobado] [decimal](12, 2) NOT NULL,
+	[saldo_pendiente] [decimal](12, 2) NOT NULL,
+	[tasa_interes] [decimal](5, 2) NULL,
+	[plazo_meses] [int] NULL,
+	[fecha_inicio] [date] NULL,
+	[fecha_fin] [date] NULL,
+	[estado] [varchar](20) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id_credito] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[numero_credito] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[cuentas]    Script Date: 13/04/2026 23:30:22 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[cuentas](
+	[id_cuenta] [int] IDENTITY(1,1) NOT NULL,
+	[numero_cuenta] [varchar](30) NOT NULL,
+	[id_cliente] [int] NOT NULL,
+	[id_tipo_cuenta] [int] NOT NULL,
+	[saldo] [decimal](12, 2) NULL,
+	[fecha_apertura] [datetime] NULL,
+	[estado] [varchar](20) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id_cuenta] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[numero_cuenta] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[movimientos_cuenta]    Script Date: 13/04/2026 23:30:22 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[movimientos_cuenta](
+	[id_movimiento] [int] IDENTITY(1,1) NOT NULL,
+	[id_cuenta] [int] NOT NULL,
+	[tipo_movimiento] [varchar](20) NULL,
+	[descripcion] [varchar](200) NULL,
+	[monto] [decimal](12, 2) NULL,
+	[fecha_movimiento] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id_movimiento] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[pagos_credito]    Script Date: 13/04/2026 23:30:22 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[pagos_credito](
+	[id_pago] [int] IDENTITY(1,1) NOT NULL,
+	[id_credito] [int] NOT NULL,
+	[numero_pago] [int] NOT NULL,
+	[fecha_programada] [date] NOT NULL,
+	[fecha_pago] [date] NULL,
+	[monto_pago] [decimal](12, 2) NOT NULL,
+	[mora] [decimal](12, 2) NULL,
+	[estado_pago] [varchar](20) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id_pago] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[roles]    Script Date: 13/04/2026 23:30:22 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[roles](
+	[id_rol] [int] IDENTITY(1,1) NOT NULL,
+	[nombre_rol] [varchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id_rol] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[solicitudes_credito]    Script Date: 13/04/2026 23:30:22 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[solicitudes_credito](
+	[id_solicitud_credito] [int] IDENTITY(1,1) NOT NULL,
+	[id_cliente] [int] NOT NULL,
+	[id_colaborador_reviso] [int] NULL,
+	[monto_solicitado] [decimal](12, 2) NULL,
+	[plazo_solicitado] [int] NULL,
+	[destino_credito] [varchar](200) NULL,
+	[fecha_solicitud] [datetime] NULL,
+	[estado] [varchar](20) NULL,
+	[id_tipo_credito_aprobado] [int] NULL,
+	[monto_aprobado] [decimal](12, 2) NULL,
+	[tasa_aprobada] [decimal](5, 2) NULL,
+	[plazo_aprobado] [int] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id_solicitud_credito] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[solicitudes_cuenta]    Script Date: 13/04/2026 23:30:22 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[solicitudes_cuenta](
+	[id_solicitud_cuenta] [int] IDENTITY(1,1) NOT NULL,
+	[id_cliente] [int] NOT NULL,
+	[id_tipo_cuenta] [int] NOT NULL,
+	[id_colaborador_reviso] [int] NULL,
+	[fecha_solicitud] [datetime] NULL,
+	[estado] [varchar](20) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id_solicitud_cuenta] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tipos_credito]    Script Date: 13/04/2026 23:30:22 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tipos_credito](
+	[id_tipo_credito] [int] IDENTITY(1,1) NOT NULL,
+	[nombre_tipo] [varchar](50) NOT NULL,
+	[tasa_interes] [decimal](5, 2) NULL,
+	[plazo_meses] [int] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id_tipo_credito] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tipos_cuenta]    Script Date: 13/04/2026 23:30:22 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tipos_cuenta](
+	[id_tipo_cuenta] [int] IDENTITY(1,1) NOT NULL,
+	[nombre_tipo] [varchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id_tipo_cuenta] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[usuarios]    Script Date: 13/04/2026 23:30:22 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[usuarios](
+	[id_usuario] [int] IDENTITY(1,1) NOT NULL,
+	[username] [varchar](50) NOT NULL,
+	[password_hash] [varchar](255) NOT NULL,
+	[estado] [varchar](20) NULL,
+	[id_rol] [int] NOT NULL,
+	[id_cliente] [int] NULL,
+	[id_colaborador] [int] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id_usuario] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[username] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[clientes] ADD  DEFAULT (getdate()) FOR [fecha_registro]
+GO
+ALTER TABLE [dbo].[clientes] ADD  DEFAULT ('ACTIVO') FOR [estado]
+GO
+ALTER TABLE [dbo].[colaboradores] ADD  DEFAULT ('ACTIVO') FOR [estado]
+GO
+ALTER TABLE [dbo].[creditos] ADD  DEFAULT ('ACTIVO') FOR [estado]
+GO
+ALTER TABLE [dbo].[cuentas] ADD  DEFAULT ((0.00)) FOR [saldo]
+GO
+ALTER TABLE [dbo].[cuentas] ADD  DEFAULT (getdate()) FOR [fecha_apertura]
+GO
+ALTER TABLE [dbo].[cuentas] ADD  DEFAULT ('ACTIVA') FOR [estado]
+GO
+ALTER TABLE [dbo].[movimientos_cuenta] ADD  DEFAULT (getdate()) FOR [fecha_movimiento]
+GO
+ALTER TABLE [dbo].[pagos_credito] ADD  DEFAULT ((0.00)) FOR [mora]
+GO
+ALTER TABLE [dbo].[pagos_credito] ADD  DEFAULT ('PENDIENTE') FOR [estado_pago]
+GO
+ALTER TABLE [dbo].[solicitudes_credito] ADD  DEFAULT (getdate()) FOR [fecha_solicitud]
+GO
+ALTER TABLE [dbo].[solicitudes_credito] ADD  DEFAULT ('PENDIENTE') FOR [estado]
+GO
+ALTER TABLE [dbo].[solicitudes_cuenta] ADD  DEFAULT (getdate()) FOR [fecha_solicitud]
+GO
+ALTER TABLE [dbo].[solicitudes_cuenta] ADD  DEFAULT ('PENDIENTE') FOR [estado]
+GO
+ALTER TABLE [dbo].[usuarios] ADD  DEFAULT ('ACTIVO') FOR [estado]
+GO
+ALTER TABLE [dbo].[creditos]  WITH CHECK ADD  CONSTRAINT [fk_credito_cliente] FOREIGN KEY([id_cliente])
+REFERENCES [dbo].[clientes] ([id_cliente])
+GO
+ALTER TABLE [dbo].[creditos] CHECK CONSTRAINT [fk_credito_cliente]
+GO
+ALTER TABLE [dbo].[creditos]  WITH CHECK ADD  CONSTRAINT [fk_credito_tipo] FOREIGN KEY([id_tipo_credito])
+REFERENCES [dbo].[tipos_credito] ([id_tipo_credito])
+GO
+ALTER TABLE [dbo].[creditos] CHECK CONSTRAINT [fk_credito_tipo]
+GO
+ALTER TABLE [dbo].[cuentas]  WITH CHECK ADD  CONSTRAINT [fk_cuenta_cliente] FOREIGN KEY([id_cliente])
+REFERENCES [dbo].[clientes] ([id_cliente])
+GO
+ALTER TABLE [dbo].[cuentas] CHECK CONSTRAINT [fk_cuenta_cliente]
+GO
+ALTER TABLE [dbo].[cuentas]  WITH CHECK ADD  CONSTRAINT [fk_cuenta_tipo] FOREIGN KEY([id_tipo_cuenta])
+REFERENCES [dbo].[tipos_cuenta] ([id_tipo_cuenta])
+GO
+ALTER TABLE [dbo].[cuentas] CHECK CONSTRAINT [fk_cuenta_tipo]
+GO
+ALTER TABLE [dbo].[movimientos_cuenta]  WITH CHECK ADD  CONSTRAINT [fk_movimiento_cuenta] FOREIGN KEY([id_cuenta])
+REFERENCES [dbo].[cuentas] ([id_cuenta])
+GO
+ALTER TABLE [dbo].[movimientos_cuenta] CHECK CONSTRAINT [fk_movimiento_cuenta]
+GO
+ALTER TABLE [dbo].[pagos_credito]  WITH CHECK ADD  CONSTRAINT [fk_pago_credito] FOREIGN KEY([id_credito])
+REFERENCES [dbo].[creditos] ([id_credito])
+GO
+ALTER TABLE [dbo].[pagos_credito] CHECK CONSTRAINT [fk_pago_credito]
+GO
+ALTER TABLE [dbo].[solicitudes_credito]  WITH CHECK ADD  CONSTRAINT [fk_solicitud_credito_cliente] FOREIGN KEY([id_cliente])
+REFERENCES [dbo].[clientes] ([id_cliente])
+GO
+ALTER TABLE [dbo].[solicitudes_credito] CHECK CONSTRAINT [fk_solicitud_credito_cliente]
+GO
+ALTER TABLE [dbo].[solicitudes_credito]  WITH CHECK ADD  CONSTRAINT [fk_solicitud_credito_colaborador] FOREIGN KEY([id_colaborador_reviso])
+REFERENCES [dbo].[colaboradores] ([id_colaborador])
+GO
+ALTER TABLE [dbo].[solicitudes_credito] CHECK CONSTRAINT [fk_solicitud_credito_colaborador]
+GO
+ALTER TABLE [dbo].[solicitudes_credito]  WITH CHECK ADD  CONSTRAINT [fk_solicitud_credito_tipo] FOREIGN KEY([id_tipo_credito_aprobado])
+REFERENCES [dbo].[tipos_credito] ([id_tipo_credito])
+GO
+ALTER TABLE [dbo].[solicitudes_credito] CHECK CONSTRAINT [fk_solicitud_credito_tipo]
+GO
+ALTER TABLE [dbo].[solicitudes_cuenta]  WITH CHECK ADD  CONSTRAINT [fk_solicitud_cuenta_cliente] FOREIGN KEY([id_cliente])
+REFERENCES [dbo].[clientes] ([id_cliente])
+GO
+ALTER TABLE [dbo].[solicitudes_cuenta] CHECK CONSTRAINT [fk_solicitud_cuenta_cliente]
+GO
+ALTER TABLE [dbo].[solicitudes_cuenta]  WITH CHECK ADD  CONSTRAINT [fk_solicitud_cuenta_colaborador] FOREIGN KEY([id_colaborador_reviso])
+REFERENCES [dbo].[colaboradores] ([id_colaborador])
+GO
+ALTER TABLE [dbo].[solicitudes_cuenta] CHECK CONSTRAINT [fk_solicitud_cuenta_colaborador]
+GO
+ALTER TABLE [dbo].[solicitudes_cuenta]  WITH CHECK ADD  CONSTRAINT [fk_solicitud_cuenta_tipo] FOREIGN KEY([id_tipo_cuenta])
+REFERENCES [dbo].[tipos_cuenta] ([id_tipo_cuenta])
+GO
+ALTER TABLE [dbo].[solicitudes_cuenta] CHECK CONSTRAINT [fk_solicitud_cuenta_tipo]
+GO
+ALTER TABLE [dbo].[usuarios]  WITH CHECK ADD  CONSTRAINT [fk_usuario_cliente] FOREIGN KEY([id_cliente])
+REFERENCES [dbo].[clientes] ([id_cliente])
+GO
+ALTER TABLE [dbo].[usuarios] CHECK CONSTRAINT [fk_usuario_cliente]
+GO
+ALTER TABLE [dbo].[usuarios]  WITH CHECK ADD  CONSTRAINT [fk_usuario_colaborador] FOREIGN KEY([id_colaborador])
+REFERENCES [dbo].[colaboradores] ([id_colaborador])
+GO
+ALTER TABLE [dbo].[usuarios] CHECK CONSTRAINT [fk_usuario_colaborador]
+GO
+ALTER TABLE [dbo].[usuarios]  WITH CHECK ADD  CONSTRAINT [fk_usuario_rol] FOREIGN KEY([id_rol])
+REFERENCES [dbo].[roles] ([id_rol])
+GO
+ALTER TABLE [dbo].[usuarios] CHECK CONSTRAINT [fk_usuario_rol]
+GO
+USE [master]
+GO
+ALTER DATABASE [bancovivienda] SET  READ_WRITE 
+GO

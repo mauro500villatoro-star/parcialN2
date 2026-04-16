@@ -1,0 +1,32 @@
+<h2>Libros Disponibles</h2>
+
+<div class="grid">
+  <mat-card *ngFor="let libro of disponibles">
+
+    <mat-card-title>{{ libro.titulo }}</mat-card-title>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary"
+        (click)="reservar(libro.id)">
+        Reservar
+      </button>
+    </mat-card-actions>
+
+  </mat-card>
+</div>
+
+<h2>Libros No Disponibles</h2>
+
+<div class="grid">
+  <mat-card *ngFor="let libro of noDisponibles" class="no-disponible">
+
+    <mat-card-title>{{ libro.titulo }}</mat-card-title>
+
+    <mat-card-actions>
+      <button mat-raised-button disabled>
+        No disponible
+      </button>
+    </mat-card-actions>
+
+  </mat-card>
+</div>
